@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Job": {
+      "title": "Job",
+      "description": "A service job assigned to a technician",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "In Process", "Closed", "InProcess"] },
+        "bookingId": { "type": "string" },
+        "roModel": { "type": "string" },
+        "time": { "type": "string" },
+        "closedDate": { "type": "string", "format": "date-time" },
+        "bookedDate": { "type": "string", "format": "date-time" },
+        "billing": {
+          "type": "object",
+          "properties": {
+            "serviceTitle": { "type": "string" },
+            "serviceComments": { "type": "string" },
+            "serviceFee": { "type": "number" },
+            "discount": { "type": "number" },
+            "totalAmount": { "type": "number" },
+            "paymentMethod": { "type": "string" },
+            "warranty": {
+              "type": "object",
+              "properties": {
+                "fromDate": { "type": "string", "format": "date-time" },
+                "toDate": { "type": "string", "format": "date-time" }
+              }
+            },
+            "spareParts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "partName": { "type": "string" },
+                  "price": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "technician": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "phone": { "type": "string" },
+            "uid": { "type": "string" }
+          }
+        },
+        "warrantyFrom": { "type": "string" },
+        "warrantyTo": { "type": "string" }
+      },
+      "required": ["customerName", "phone", "serviceType", "status", "bookingId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification for the technician",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "time": { "type": "string" },
+        "read": { "type": "boolean" },
+        "technician": {
+          "type": "object",
+          "properties": {
+            "uid": { "type": "string" }
+          }
+        }
+      },
+      "required": ["title", "message"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user profile (technician or customer)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "roModel": { "type": "string", "description": "Required for customers" },
+        "role": { "type": "string", "enum": ["technician", "customer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "bookings": {
+      "schema": "Job",
+      "description": "Collection of all service bookings"
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "Collection of notifications for technicians"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    }
+  }
+}

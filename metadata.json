@@ -1,0 +1,8 @@
+{
+  "name": "Rhythm RO Technician Pro",
+  "description": "Professional field service management portal for RO technicians, featuring job tracking, billing, and payment processing.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
